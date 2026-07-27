@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RTO 2025 Standards: AI Compliance Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --brand-primary: #1f2a52; /* Dark Blue */
+            --brand-accent: #00bec7;  /* Teal */
+            --brand-light: #d2f0f0;   /* Light Cyan */
+            --bg-page: #f8fafc;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-page);
+            color: var(--brand-primary);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        .nav-tab {
+            position: relative;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            padding-bottom: 0.5rem;
+        }
+        .nav-tab::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: transparent;
+            transition: background-color 0.2s ease;
+        }
+        .nav-tab.active {
+            color: var(--brand-primary);
+            font-weight: 600;
+        }
+        .nav-tab.active::after {
+            background-color: var(--brand-accent);
+        }
+        .nav-tab:hover:not(.active) {
+            color: var(--brand-accent);
+        }
+
+        .side-tab {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding: 12px 16px;
+            text-align: left;
+            font-size: 0.9em;
+            font-weight: 500;
+            color: #64748b;
+            border-left: 3px solid transparent;
+            transition: all 0.2s ease;
+        }
+        .side-tab:hover {
+            background-color: #f8fafc;
+            color: var(--brand-primary);
+        }
+        .side-tab.active {
+            background-color: var(--brand-light);
+            color: var(--brand-primary);
+            border-left-color: var(--brand-accent);
+            font-weight: 600;
+        }
+
+        details {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            transition: all 0.2s ease;
+            page-break-inside: avoid;
+            overflow: hidden;
+        }
+        
+        summary {
+            padding: 16px 48px 16px 20px; 
+            font-weight: 600;
+            cursor: pointer;
+            background-color: #ffffff;
+            color: var(--brand-primary);
+            list-style: none; 
+            position: relative;
+            font-size: 1.05em;
+            transition: background-color 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        summary:hover {
+            background-color: #f8fafc;
+        }
+        
+        summary::-webkit-details-marker {
+            display: none;
+        }
+        
+        summary::after {
+            content: '\f078'; 
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 20px;
+            font-size: 1em;
+            color: var(--brand-accent);
+            top: 50%;
+            transform: translateY(-50%);
+            transition: transform 0.3s ease;
+        }
+        
+        details[open] summary::after {
+            transform: translateY(-50%) rotate(180deg);
+        }
+        
+        details[open] summary {
+            background-color: var(--brand-primary);
+            color: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        details[open] summary i {
+            color: var(--brand-accent) !important;
+        }
+        
+        .prompt-content {
+            padding: 20px;
+            background-color: #ffffff;
+        }
+        
+        .prompt-box {
+            background-color: var(--brand-light); 
+            border-left: 5px solid var(--brand-accent); 
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            color: var(--brand-primary); 
+            font-size: 0.95em;
+            white-space: pre-wrap; 
+            line-height: 1.6;
+            position: relative;
+        }
+
+        .compliance-note {
+            background-color: #f1f5f9;
+            border-left: 3px solid #94a3b8;
+            padding: 10px 15px;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+            color: #475569;
+            border-radius: 4px;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #ffffff;
+            border: 1px solid var(--brand-accent);
+            color: var(--brand-accent);
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 0.85em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .copy-btn:hover {
+            background: var(--brand-accent);
+            color: #ffffff;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="flex flex-col h-screen overflow-hidden">
+
+    <header class="bg-white border-b border-gray-200 flex-none z-20 shadow-sm pt-6 pb-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-4">
+                <h1 class="text-3xl font-bold text-[#1f2a52] tracking-tight">RTO 2025: AI Compliance Assistant</h1>
+                <p class="text-sm text-gray-500 mt-2 font-medium">A practical AI prompt library designed to support RTO compliance with the 2025 Standards. Please note that these prompts are provided as a starting point to spark ideas. You will need to further develop and tailor these prompts to suit your specific RTO's context and operational needs.</p>
+            </div>
+            
+            <div class="flex justify-start items-end border-b border-transparent mt-4 overflow-x-auto">
+                <nav class="flex space-x-8" id="top-nav">
+                    <button onclick="switchPillar('outcome')" id="pillar-outcome" class="nav-tab active text-sm font-medium text-gray-500 focus:outline-none">
+                        <i class="fa-solid fa-graduation-cap mr-2"></i>Outcome Standards
+                    </button>
+                    <button onclick="switchPillar('compliance')" id="pillar-compliance" class="nav-tab text-sm font-medium text-gray-500 focus:outline-none">
+                        <i class="fa-solid fa-scale-balanced mr-2"></i>Compliance Requirements
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex flex-1 overflow-hidden">
+        
+        <aside class="w-64 bg-white border-r border-gray-200 flex-none overflow-y-auto z-10 shadow-[4px_0_24px_rgba(0,0,0,0.02)]">
+            
+            <nav id="menu-outcome" class="flex flex-col py-4 block">
+                <div class="px-4 pb-2 text-xs font-bold text-gray-400 uppercase tracking-wider">Quality Areas</div>
+                <button onclick="switchTab('tab-qa1', 'menu-outcome')" id="btn-tab-qa1" class="side-tab active">
+                    <i class="fa-solid fa-book-open w-6 text-center mr-2"></i> QA 1: Training & Assessment
+                </button>
+                <button onclick="switchTab('tab-qa2', 'menu-outcome')" id="btn-tab-qa2" class="side-tab">
+                    <i class="fa-solid fa-hands-holding-child w-6 text-center mr-2"></i> QA 2: Student Support
+                </button>
+                <button onclick="switchTab('tab-qa3', 'menu-outcome')" id="btn-tab-qa3" class="side-tab">
+                    <i class="fa-solid fa-users w-6 text-center mr-2"></i> QA 3: VET Workforce
+                </button>
+                <button onclick="switchTab('tab-qa4', 'menu-outcome')" id="btn-tab-qa4" class="side-tab">
+                    <i class="fa-solid fa-sitemap w-6 text-center mr-2"></i> QA 4: Governance
+                </button>
+            </nav>
+
+            <nav id="menu-compliance" class="flex flex-col py-4 hidden">
+                <div class="px-4 pb-2 text-xs font-bold text-gray-400 uppercase tracking-wider">Divisions & Schedules</div>
+                <button onclick="switchTab('tab-div1', 'menu-compliance')" id="btn-tab-div1" class="side-tab">
+                    <i class="fa-solid fa-bullhorn w-6 text-center mr-2"></i> Div 1: Info & Transparency
+                </button>
+                <button onclick="switchTab('tab-div2', 'menu-compliance')" id="btn-tab-div2" class="side-tab">
+                    <i class="fa-solid fa-certificate w-6 text-center mr-2"></i> Div 2: Integrity of NRT
+                </button>
+                <button onclick="switchTab('tab-div3', 'menu-compliance')" id="btn-tab-div3" class="side-tab">
+                    <i class="fa-solid fa-file-contract w-6 text-center mr-2"></i> Div 3: Accountability
+                </button>
+                <button onclick="switchTab('tab-sched', 'menu-compliance')" id="btn-tab-sched" class="side-tab">
+                    <i class="fa-solid fa-user-shield w-6 text-center mr-2"></i> Schedules
+                </button>
+            </nav>
+        </aside>
+
+        <main class="flex-1 overflow-y-auto bg-gray-50 p-6 lg:p-8">
+            <div id="prompt-container" class="max-w-4xl mx-auto pb-12">
+
+                <!-- OUTCOME STANDARDS PANES -->
+                <div id="tab-qa1" class="tab-pane fade-in block">
+                    <div class="mb-6">
+                        <h2 class="text-2xl font-bold text-[#1f2a52]">QA 1: Training & Assessment</h2>
+                        <p class="text-gray-600 mt-1">Ensuring training engages students and assessments are fair, appropriate, valid, and reliable.</p>
+                    </div>
+
+                    <details>
+                        <summary><i class="fa-solid fa-clipboard-check" style="color: #1f2a52;"></i> 1. The Assessment Reliability Checker</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Standard 1.4 - Assessment system is fair and appropriate.</div>
+                            <div class="prompt-box">Act as an RTO Compliance Reviewer. Review this draft assessment tool for [Insert Unit/Course] against the 2025 Outcome Standard 1.4.
+
+Check that the tool is "fair and appropriate". Specifically review for:
+1. **Validity:** Does it have practical components to demonstrate skills in a realistic setting?
+2. **Reliability:** Will different assessors interpret the evidence consistently?
+3. **Rules of Evidence:** Will it produce evidence that is adequate, sufficient, authentic, and current?
+
+Give me a plain English summary of any weaknesses and dot-point recommendations to fix them.
+
+[Insert Assessment Tool]
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-magnifying-glass-chart" style="color: #1f2a52;"></i> 2. The Assessment Validator</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Standard 1.5 - Validation of assessment practices and judgements.</div>
+                            <div class="prompt-box">Act as a Lead Assessment Validator. I am validating a sample of completed student assessments for [Insert Unit/Course] to meet the 2025 Outcome Standard 1.5. 
+
+Review this sample of assessor marking and tell me in plain English:
+1. Are the assessment judgements consistent and reliable?
+2. Do they strictly meet the rules of evidence (valid, sufficient, authentic, current)?
+
+Highlight any gaps where the assessor has marked a student competent without enough evidence. Give me a bulleted list of practical fixes for the assessment tool so we don't repeat the same mistakes.
+
+[Insert Assessment Tool and Sample Student Evidence]
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-list-check" style="color: #1f2a52;"></i> 3. The Rubric & Marking Guide Builder</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Standard 1.4 - Assessment reliability and sufficiency of evidence.</div>
+                            <div class="prompt-box">Act as a VET Assessment Writer. I need to rebuild a marking guide and rubric for [Insert Unit/Assessment Task] to guarantee it meets the 2025 Outcome Standard 1.4. 
+
+To ensure strict *reliability* (consistent marking across assessors) and *sufficiency* (clear evidence benchmarks), generate a structured marking guide that includes:
+1. A model answer or exact evidence requirements.
+2. A checklist of observable behaviours for the assessor.
+3. A clear rubric with two strict levels (Satisfactory and Not Yet Satisfactory).
+
+Keep it practical, highly specific, and use plain Australian English. Here is the current task: [Insert Task Details]
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-folder-open" style="color: #1f2a52;"></i> 4. The RPL Evidence Mapper</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Standard 1.6 - Recognition of prior learning (RPL).</div>
+                            <div class="prompt-box">Act as an RPL Assessor. I need to map a student's prior work experience against [Insert Unit of Competency]. 
+
+Review the student's resume and portfolio details provided below. Cross-reference this against the unit requirements. Identify where there is solid evidence of competency and flag the exact gaps where we need to ask the student for more proof or conduct a challenge test. Present this in a simple table.
+
+[Insert Student Resume/Portfolio summary]
+[Insert Unit Requirements]
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-right-left" style="color: #1f2a52;"></i> 5. The Credit Transfer Authenticator</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Standard 1.7 - Credit transfer from equivalent products.</div>
+                            <div class="prompt-box">Act as a Student Administration Officer. Write a plain English checklist for our enrolment team to use when processing a Credit Transfer under 2025 Standard 1.7. 
+
+The checklist must clearly explain how to authenticate a VET transcript or AQF certification document, how to verify the unit codes match, and outline the steps to document the decision fairly and transparently. Keep it under 10 steps.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-building-circle-check" style="color: #1f2a52;"></i> 6. The Facilities Safety Checklist</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Standard 1.8 - Fit-for-purpose and safe facilities.</div>
+                            <div class="prompt-box">Act as a Training Manager. We are setting up a new practical training room for [Insert Course/Trade]. 
+
+Create a comprehensive safety and accessibility checklist based on Standard 1.8. It needs to cover equipment safety checks, accessibility for diverse students, and sufficiency of resources for a class size of [Insert number]. Format it as a printable checklist.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-chalkboard-user" style="color: #1f2a52;"></i> 7. The Training Activity Generator</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Standard 1.1 - Engaging and well-structured training.</div>
+                            <div class="prompt-box">Act as an Instructional Designer. I need an engaging classroom activity for [Insert Topic/Unit] that meets Standard 1.1. 
+
+Design a 30-minute practical exercise that gets students out of their seats. It must allow them to practise the skill, receive peer or trainer feedback, and directly align with the performance criteria of the unit. Write the instructions in plain English for the trainer to follow.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-comments" style="color: #1f2a52;"></i> 8. The Industry Consultation Email</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Standard 1.2 - Meaningful advice and feedback from industry.</div>
+                            <div class="prompt-box">Act as an RTO Compliance Manager. Draft an email template to send to our industry partners asking them to review our new training and assessment strategy for [Insert Course]. 
+
+Make it punchy, respectful of their time, and clear that we are seeking their feedback to ensure our training reflects current industry practice (Standard 1.2). Include three direct questions we want them to answer about our proposed tools.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-map-location-dot" style="color: #1f2a52;"></i> 9. The TAS Builder</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> QA 1 - Overarching Training and Assessment Strategy.</div>
+                            <div class="prompt-box">Act as a Senior VET Compliance Manager and Instructional Designer. I need to draft a highly comprehensive, compliant Training and Assessment Strategy (TAS) for [Insert Course Code and Title]. 
+
+To ensure the strategy is robust, context-specific, and strictly aligned with the 2025 Outcome Standards, you must act as my consultant. Ask me the following 7 questions ONE at a time. Wait for my answer before moving to the next question:
+
+1. Course Details: What are the packaging rules, and what core/elective units are we delivering?
+2. Target Learner & Entry Requirements: Who is the cohort (e.g., existing workers, new entrants)? What are their LLN needs, pre-existing skills, and are there any specific entry or licensing requirements?
+3. Delivery Strategy: What is the mode of delivery (e.g., blended, workplace, classroom), total duration, and how is the training scheduled/coordinated?
+4. Assessment Strategy: What are the primary assessment methods (e.g., practical observation, case studies, role play) and the conditions for assessment?
+5. Work Placement: Are there mandatory work placement hours? If so, how are they supervised and logged?
+6. Rationale for Amount of Training: How do the learners' existing skills and the chosen delivery mode justify the total training hours?
+7. Resources & Support: What specific facilities, equipment, trainer ratios, and student wellbeing/LLN support services are required?
+
+Once I have answered all 7 questions, generate a complete, highly detailed TAS document. The final document must include the following sections: Program Summary, Target Learner Profile, Entry Requirements, Delivery Modes & Coordination, Assessment Methods & Benchmarks, Rationale for Amount of Training, Resource Strategy (including Trainer Matrix requirements), Work Placement Strategy, Student Wellbeing & Support, and Evaluation & Continuous Improvement Strategy (including Industry Consultation & Validation). Write the output in professional, plain Australian English.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+                </div>
+                
+                <div id="tab-qa2" class="tab-pane fade-in hidden">
+                    <div class="mb-6">
+                        <h2 class="text-2xl font-bold text-[#1f2a52]">QA 2: VET Student Support</h2>
+                        <p class="text-gray-600 mt-1">Ensuring students are informed, supported, and their wellbeing and diversity are actively managed.</p>
+                    </div>
+
+                    <details>
+                        <summary><i class="fa-solid fa-handshake-angle" style="color: #1f2a52;"></i> 1. The Pre-Enrolment Suitability Check</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Standard 2.2 - Advise students prior to enrolment about suitability.</div>
+                            <div class="prompt-box">Act as a VET Student Advisor. I need a pre-enrolment questionnaire for [Insert Course]. 
+
+Write 5 plain English questions to check the student's language, literacy, numeracy, and digital skills. Then, draft a short, supportive email template advising the student if the course is right for them (Standard 2.2). Make it clear they aren't locked into fees until this check is done.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-heart-pulse" style="color: #1f2a52;"></i> 2. The Wellbeing Resource Mapper</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Standard 2.6 - Wellbeing needs are identified and supported.</div>
+                            <div class="prompt-box">Act as an RTO Student Support Officer. We are running [Insert Course] for [Insert Cohort Demographic]. 
+
+Identify 3 likely wellbeing risks for this group. Write a clear, jargon-free info sheet (Standard 2.6) advising these students on available support services, who to contact, and how to look after their wellbeing while studying.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-wheelchair" style="color: #1f2a52;"></i> 3. The Reasonable Adjustment Planner</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Standard 2.4 - Reasonable adjustments for students with disability.</div>
+                            <div class="prompt-box">Act as a Student Support Coordinator. A student with [Insert Disability/Condition] has enrolled in [Insert Practical Task/Course]. 
+
+Draft a practical plan outlining three reasonable adjustments we can make to their learning environment or assessment without compromising the integrity of the unit (Standard 2.4). Write a plain English script on how the trainer should respectfully discuss this plan with the student.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-pen-ruler" style="color: #1f2a52;"></i> 4. The LLN Support Action Plan</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Standard 2.3 - Access to support services.</div>
+                            <div class="prompt-box">Act as a Lead Trainer. A student has flagged low literacy levels during their pre-enrolment check for [Insert Course]. 
+
+Write a step-by-step LLN Support Action Plan. Detail exactly how trainers will provide extra scaffolding, modify reading materials, and offer one-on-one time, ensuring the student has access to the support they need to progress (Standard 2.3).
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-earth-oceania" style="color: #1f2a52;"></i> 5. The Cultural Safety Checklist</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Standard 2.5 - Fosters a culturally safe learning environment for First Nations people.</div>
+                            <div class="prompt-box">Act as a Diversity and Inclusion Manager. We need to audit our RTO to ensure it fosters a culturally safe environment for First Nations students, as required by Standard 2.5. 
+
+Create a 10-point checklist for trainers and admin staff covering respectful communication, learning material review, and acknowledging unique cultural identities in the classroom. Keep it practical and actionable.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-envelope-open-text" style="color: #1f2a52;"></i> 6. The Complaint Acknowledgment Letter</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Standard 2.7 - Feedback and complaints management.</div>
+                            <div class="prompt-box">Act as an RTO Complaints Officer. A student has just lodged a formal complaint about a trainer's behaviour. 
+
+Write a plain English acknowledgment email. Ensure it guarantees procedural fairness, outlines a reasonable timeframe for investigation, and reassures the student there will be no detriment to their studies (Standard 2.7). Make the tone empathetic and professional.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-scale-unbalanced" style="color: #1f2a52;"></i> 7. The Independent Appeal Notice</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Standard 2.8 - Effective appeal processes and independent review.</div>
+                            <div class="prompt-box">Act as an RTO Manager. We have finalised an internal appeal for a student who was marked "Not Yet Competent," but they are still unhappy. 
+
+Draft an official email notifying them of the outcome. Crucially, explicitly explain their right to access an independent third-party review at no or low cost, including exact steps on how to initiate it, to strictly meet Standard 2.8.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+                </div>
+                
+                <div id="tab-qa3" class="tab-pane fade-in hidden">
+                    <div class="mb-6">
+                        <h2 class="text-2xl font-bold text-[#1f2a52]">QA 3: VET Workforce</h2>
+                        <p class="text-gray-600 mt-1">Ensuring students are trained, assessed, and supported by people who are qualified, skilled, and committed to professional development.</p>
+                    </div>
+
+                    <details>
+                        <summary><i class="fa-solid fa-table-cells" style="color: #1f2a52;"></i> 1. The Trainer Matrix Builder</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Standard 3.2 & 3.3 - Trainer credentials and industry currency.</div>
+                            <div class="prompt-box">Act as a VET Compliance Manager. I need to create a compliant Trainer Matrix for a trainer delivering [Insert Unit Code]. Interview me ONE question at a time to gather: 
+1. The trainer's VET credentials. 
+2. Their vocational qualifications. 
+3. Their recent industry experience. 
+4. Their recent VET professional development. 
+
+Once I answer all questions, generate a clean HTML table representing the matrix, highlighting any compliance gaps against the 2025 Outcome Standards 3.2 and 3.3.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-magnifying-glass" style="color: #1f2a52;"></i> 2. The TAE Upgrade Gap Analyser</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Standard 3.2 - Holding appropriate credentials.</div>
+                            <div class="prompt-box">Act as a Compliance Auditor. A trainer currently holds the older TAE40116. We need them to deliver a qualification from the TAE Training Package. 
+
+Write a plain English memo explaining the exact requirements under the new Credential Policy for delivering TAE products. Clearly map out the upgrade gap and what they need to do to become compliant.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-briefcase" style="color: #1f2a52;"></i> 3. The Industry Currency Tracker</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Standard 3.3 - Industry currency.</div>
+                            <div class="prompt-box">Act as a Lead Trainer. I need to demonstrate my industry currency for delivering [Insert Course/Industry]. 
+
+Give me 5 practical, plain English examples of activities I can do this year to maintain my industry currency under Standard 3.3, aside from just "working in the industry". Suggest how I should document this evidence for an auditor.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-calendar-days" style="color: #1f2a52;"></i> 4. The PD (Professional Development) Planner</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Standard 3.2 - Currency in training and assessment.</div>
+                            <div class="prompt-box">Act as an RTO Operations Manager. We need an annual Professional Development (PD) plan for our trainers to meet Standard 3.2. 
+
+Draft a 12-month schedule that includes a mix of internal workshops, external webinars, and peer-to-peer mentoring. It must explicitly cover continuing PD in both "training and assessment practices" and "engaging and supporting VET students".
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-user-tie" style="color: #1f2a52;"></i> 5. The Expert Supervision Agreement</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Standard 3.3 - Engaging industry experts.</div>
+                            <div class="prompt-box">Act as a Compliance Officer. We are engaging an industry expert to deliver training for [Insert Topic] under Standard 3.3. 
+
+Draft a plain English supervision agreement. It must clearly state the expert's specialised skills, verify they are only working under the direct direction of a credentialled trainer, and explicitly state they cannot make final assessment judgements.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-users-gear" style="color: #1f2a52;"></i> 6. The Workforce Capacity Modeller</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Standard 3.1 - Appropriate staffing.</div>
+                            <div class="prompt-box">Act as an RTO CEO. We are planning to expand our delivery of [Insert Course] to 100 new students next semester. 
+
+Based on Standard 3.1, outline the factors I need to consider to ensure we have "appropriate staffing". Give me a checklist to model the required ratio of trainers, assessors, admin, and student support staff needed to safely deliver this expansion.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-envelope-circle-check" style="color: #1f2a52;"></i> 7. The Credential Verification Request</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Standard 3.2 & Credential Policy.</div>
+                            <div class="prompt-box">Act as an HR Coordinator for an RTO. We have a new applicant for a Trainer/Assessor role. 
+
+Write a concise, polite email requesting certified copies of their VET credentials (as per the Credential Policy) and a log of their recent industry experience to ensure they meet Standards 3.2 and 3.3. Make sure to ask for their USI transcript link if available.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-clipboard-user" style="color: #1f2a52;"></i> 8. The New Trainer Onboarding Checklist</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Standard 3.1 & 4.2 - Effective workforce management.</div>
+                            <div class="prompt-box">Act as an L&D Manager. Create an onboarding checklist for a new trainer starting at our RTO. 
+
+Ensure the checklist covers the requirements of Standard 4.2 (understanding their responsibilities) and Standard 3.1 (effective workforce management). It must include steps for verifying their credentials, familiarising them with our assessment system, and assigning them a mentor.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+                </div>
+                
+                <div id="tab-qa4" class="tab-pane fade-in hidden">
+                    <div class="mb-6">
+                        <h2 class="text-2xl font-bold text-[#1f2a52]">QA 4: Governance</h2>
+                        <p class="text-gray-600 mt-1">Focusing on leadership integrity, risk management, and continuous improvement.</p>
+                    </div>
+                    
+                    <details>
+                        <summary><i class="fa-solid fa-scale-balanced" style="color: #1f2a52;"></i> 1. The AI Policy Alignment Checker</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Standard 4.1 & 4.3 - Integrity and risk management.</div>
+                            <div class="prompt-box">Act as a Risk and Compliance Manager. We are considering implementing a new generative AI tool to assist trainers in creating resources and drafting assessment feedback. 
+
+Review this proposed use case against our RTO's [Insert AI Policy Name] and Outcome Standard 4.3 (Risk Management). Identify any potential risks to assessment validity, data privacy, and student fairness. Draft a 5-point plain English checklist for trainers on how to use the AI tool ethically, safely, and in full compliance with our governance framework.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-shield-halved" style="color: #1f2a52;"></i> 2. The Under-18 Risk Management Planner</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Standard 4.3 - Safety and wellbeing of students under 18.</div>
+                            <div class="prompt-box">Act as a Student Wellbeing and Risk Officer. We are enrolling students under 18 in [Insert Course Name]. 
+
+Based on Outcome Standard 4.3 and the National Principles for Child Safe Organisations, draft a risk assessment and mitigation plan. Identify all relevant risks related to the training environment (e.g., online safety, workplace placements, mixed-age classrooms) and provide practical, plain English mitigation strategies for each.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-people-arrows" style="color: #1f2a52;"></i> 3. The Conflict of Interest Manager</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Standard 4.3 - Identifying and managing conflicts of interest.</div>
+                            <div class="prompt-box">Act as an RTO Governance Expert. A trainer has just disclosed they have a close personal relationship with a student enrolled in their class. 
+
+Draft a formal Conflict of Interest Management Plan that strictly complies with Standard 4.3. Outline the immediate steps to be taken, how the student's assessments will be independently marked to ensure fairness, and how this arrangement will be documented and monitored by the management team.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-chart-pie" style="color: #1f2a52;"></i> 4. The Board Reporting Template</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Standard 4.1 & 4.4 - Informed decisions and continuous improvement.</div>
+                            <div class="prompt-box">Act as a VET Quality Manager. I need to present a quarterly continuous improvement report to the governing board to ensure they can make "informed decisions" (Standard 4.1). 
+
+Generate a clear, structured reporting template that includes sections for: key student outcomes, recent compliance audit findings, active risks, and progress on continuous improvement initiatives. Include brief instructions on how staff should populate this template, ensuring they keep the language free of heavy VET jargon.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-sitemap" style="color: #1f2a52;"></i> 5. The Roles and Responsibilities Matrix (RACI)</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Standard 4.2 - Clearly defined roles and responsibilities.</div>
+                            <div class="prompt-box">Act as an HR Manager for an RTO. We need to clearly define accountability across the student lifecycle to meet Standard 4.2. 
+
+Generate a RACI (Responsible, Accountable, Consulted, Informed) matrix table for the following key processes: Pre-enrolment suitability checks, LLN support allocation, Assessment validation, and ASQA 10-day material change notifications. Assign the roles clearly between the Enrolment Team, Trainers, Compliance Manager, and CEO.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-arrow-trend-up" style="color: #1f2a52;"></i> 6. The Continuous Improvement Action Plan</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Standard 4.4 - Systematic monitoring and evaluation.</div>
+                            <div class="prompt-box">Act as a Quality Assurance Coordinator. We recently completed an internal audit and received feedback from an industry consultation group regarding [Insert Course Name]. 
+
+Take these raw findings: [Insert Audit/Feedback Findings]. Convert them into a structured Continuous Improvement Action Plan. For each finding, determine the likely root cause, assign an actionable fix, nominate a responsible role, and set a measurable timeframe for completion to satisfy Standard 4.4.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-magnifying-glass-chart" style="color: #1f2a52;"></i> 7. The Student Survey Analyser</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Standard 4.4 - Lawfully collecting and analysing data.</div>
+                            <div class="prompt-box">Act as a Data Analyst. We just finished a cohort for [Insert Course] and collected 50 end-of-course surveys. 
+
+Give me a framework for analysing this data. How should I categorise the qualitative feedback (e.g., trainer performance, resources, admin)? How do I present this to the board so it directly informs our continuous improvement cycle under Standard 4.4?
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+                </div>
+
+                <div id="tab-div1" class="tab-pane fade-in hidden">
+                    <div class="mb-6">
+                        <h2 class="text-2xl font-bold text-[#1f2a52]">Div 1: Information & Transparency</h2>
+                        <p class="text-gray-600 mt-1">Strict requirements for marketing, guarantees, and providing clear information.</p>
+                    </div>
+
+                    <details>
+                        <summary><i class="fa-solid fa-palette" style="color: #1f2a52;"></i> 1. The Social Media Post Reviewer</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Div 1 (R7) - Accurate representation in marketing.</div>
+                            <div class="prompt-box">Act as a Social Media Manager for an RTO. I want to post this text on Facebook: "[Insert Draft Post]". 
+
+Review this post against R7. Ensure it includes a link to our TGA registration, accurately lists the course code/title, and makes absolutely no misleading promises about guaranteed employment. Rewrite it to be engaging but 100% compliant.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-money-bill-wave" style="color: #1f2a52;"></i> 2. The Website Fee Transparency Auditor</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Div 1 (R7) - Accurate financial support information.</div>
+                            <div class="prompt-box">Act as a Web Content Auditor. Review the following text from our course pricing page: "[Insert Website Text]". 
+
+Ensure it strictly complies with R7 by accurately detailing VET Student Loans or government subsidy eligibility criteria. Flag any vague language that might mislead a student about hidden costs or funding entitlements.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-shield-halved" style="color: #1f2a52;"></i> 3. The Guarantee & Inducement Checker</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Div 1 (R8) - Guarantees and inducements.</div>
+                            <div class="prompt-box">Act as an RTO Legal Reviewer. Sales staff are using this pitch: "[Insert Sales Pitch/Script]". 
+
+Analyse this script against Requirement 8. Flag ANY sentence that verbally or implicitly guarantees a student will pass, guarantees they can finish faster than the TAS allows, or guarantees they will get a job. Rewrite the script to remove these guarantees while keeping it persuasive.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-users-viewfinder" style="color: #1f2a52;"></i> 4. The Third-Party Recruitment Ad Checker</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Div 1 (R7) - Third-party marketing identification.</div>
+                            <div class="prompt-box">Act as an RTO Compliance Manager. An education broker (third party) has drafted this flyer for our course: "[Insert Flyer Text]". 
+
+Under Requirement 7(3), the ad MUST clearly identify that the third party is recruiting on behalf of our specific RTO. Check the flyer and provide exact wording to insert so the relationship is perfectly transparent to the student.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-pen-clip" style="color: #1f2a52;"></i> 5. The Financial Support Disclaimer</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Div 1 (R7) - Accurate information regarding financial support.</div>
+                            <div class="prompt-box">Act as a Copywriter. We offer [Insert Course] with funding available under [Insert State Subsidy Name]. 
+
+Write a plain English, highly visible disclaimer box for our website. It must clearly state the eligibility criteria for the subsidy and inform the student of exactly what happens to their fees if they lose eligibility midway through the course.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-box-open" style="color: #1f2a52;"></i> 6. The Pre-enrolment Info Pack Checklist</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Div 1 (R7 & Outcome Std 2.1) - Information transparency.</div>
+                            <div class="prompt-box">Act as a Student Experience Designer. Create a master checklist for our "Student Pre-Enrolment Information Pack". 
+
+Ensure the checklist covers all mandatory items under Division 1, including exact course codes, full fee breakdowns, third-party delivery partners, and the absence of any job guarantees.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+                </div>
+
+                <div id="tab-div2" class="tab-pane fade-in hidden">
+                    <div class="mb-6">
+                        <h2 class="text-2xl font-bold text-[#1f2a52]">Div 2: Integrity of Nationally Recognised Training</h2>
+                        <p class="text-gray-600 mt-1">Strict formatting for Testamurs/SoAs, USI handling, and training product transition.</p>
+                    </div>
+
+                    <details>
+                        <summary><i class="fa-solid fa-certificate" style="color: #1f2a52;"></i> 1. The AQF Certification Auditor</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Div 2 (R11) - Strict wording for Testamurs.</div>
+                            <div class="prompt-box">Act as an RTO Compliance Officer. Review this draft Testamur template: [Insert Template].
+
+Verify against 2025 Div 2 (R11) requirements:
+1. Uses "registration code" (not RTO Code).
+2. Has the signature of an authorised *individual*.
+3. Contains our corporate seal/watermark.
+4. Includes exactly: "The qualification is recognised within the Australian Qualifications Framework".
+5. The student's USI is 100% removed.
+Point out any errors clearly.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-file-invoice" style="color: #1f2a52;"></i> 2. The SoA Template Checker</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Div 2 (R11) - Strict wording for Statements of Attainment.</div>
+                            <div class="prompt-box">Act as an RTO Administrator. Review our draft Statement of Attainment template: [Insert Template].
+
+Check it strictly against R11(2). Does it include the exact phrase: "A VET statement of attainment is issued by an NVR registered training organisation when an individual has completed one or more accredited units or modules"? Ensure the NRT logo placement is correct and the signatory is an individual, not just a job title.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-ban" style="color: #1f2a52;"></i> 3. The USI Exemption Notice</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Div 2 (R12) - Student identifier requirements.</div>
+                            <div class="prompt-box">Act as a Student Support Officer. A student has an official exemption from needing a USI under the Student Identifiers Act 2014. 
+
+Write an email to this student (to be sent before they commence training). You MUST explicitly state that because they have a USI exemption, the results of their training will not be accessible through the Commonwealth and will not appear on any authenticated VET transcript (Requirement 12(4)).
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-calendar-check" style="color: #1f2a52;"></i> 4. The Transition Timeline Planner</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Div 2 (R14) - Transition of training products.</div>
+                            <div class="prompt-box">Act as an RTO Operations Manager. The qualification [Insert Qual Code] was just superseded on training.gov.au today. 
+
+Write a strict timeline for the next 12 months. Outline exactly when we must stop new enrolments in the old course, and the absolute deadline for teaching-out or transferring existing students to the new course to comply with Requirement 14.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-box-archive" style="color: #1f2a52;"></i> 5. The Records Retention SOP</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Div 2 (R10) - Records of AQF certification and assessments.</div>
+                            <div class="prompt-box">Act as a Quality Manager. Draft a Standard Operating Procedure (SOP) for our records team. 
+
+The SOP must mandate that AQF certification documentation is kept for 30 years, and completed student assessments are retained for exactly 2 years after the student completes the training product (Requirement 10). Detail the secure storage process.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-stopwatch" style="color: #1f2a52;"></i> 6. The 30-Day Issuance Tracker</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Div 2 (R9) - Issuance within 30 days.</div>
+                            <div class="prompt-box">Act as an IT Business Analyst. We need to build a workflow in our Student Management System (SMS) to ensure certificates are issued within the strict 30-day limit (Requirement 9). 
+
+Write the business logic. If a student is marked competent AND has paid all fees, trigger a countdown. Outline the automated alert emails that should go to the admin team at Day 10, Day 20, and Day 25.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-paper-plane" style="color: #1f2a52;"></i> 7. The Superseded Course Teach-out Email</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Div 2 (R14) - Timely completion of superseded products.</div>
+                            <div class="prompt-box">Act as a VET Administrator. We have 15 students still enrolled in a superseded course, and the 1-year transition deadline is 60 days away. 
+
+Write an urgent but supportive email to these students. Explain that they must finalise their assessments by [Insert Date] or they will be forcibly transitioned to the new qualification, which may require extra work.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-id-card" style="color: #1f2a52;"></i> 8. The Student USI Request Email</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Div 2 (R12) - Verifying Student Identifiers.</div>
+                            <div class="prompt-box">Act as an Enrolment Officer. A student has applied but provided an invalid USI. 
+
+Write a plain English email asking them to log into the USI portal and check their number. Remind them gently that under Commonwealth law (R12), we cannot issue their final certificate until we successfully verify a valid USI with the Registrar.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+                </div>
+
+                <div id="tab-div3" class="tab-pane fade-in hidden">
+                    <div class="mb-6">
+                        <h2 class="text-2xl font-bold text-[#1f2a52]">Div 3: Accountability</h2>
+                        <p class="text-gray-600 mt-1">Rules for Third-Party Agreements, 10-day material changes, and fee protection.</p>
+                    </div>
+
+                    <details>
+                        <summary><i class="fa-solid fa-file-contract" style="color: #1f2a52;"></i> 1. The Third-Party Agreement Evaluator</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Div 3 (R17) - Third-Party Arrangements.</div>
+                            <div class="prompt-box">Act as an RTO Legal Reviewer. Review these draft clauses for a Third-Party Agreement: [Insert Clauses].
+
+Under 2025 Div 3 (R17), check if it strictly PROHIBITS the third party from:
+1. Using the NRT logo.
+2. Using our RTO's branding.
+3. Issuing any AQF certification documentation.
+Ensure there's a clause allowing us to regularly monitor their quality. Suggest edits in plain English.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-stopwatch" style="color: #1f2a52;"></i> 2. The Material Change SOP Writer</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Div 3 (R16) - Notification of material changes.</div>
+                            <div class="prompt-box">Act as an RTO Quality Manager. Draft a short Standard Operating Procedure (SOP) for notifying ASQA of material changes. 
+
+Highlight the strict 2025 rule (Div 3, R16) to notify ASQA within 10 business days of an event occurring. Outline a simple, 3-step workflow for the executive team to ensure we never miss this deadline.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-clipboard-check" style="color: #1f2a52;"></i> 3. The Annual Declaration Checklist</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Div 3 (R15) - Annual declaration on compliance.</div>
+                            <div class="prompt-box">Act as an RTO CEO. I am preparing to submit my Annual Declaration on Compliance. 
+
+Generate a high-level, 10-point internal audit checklist for my management team to complete before I sign off. It must cover marketing, assessment validation, third-party agreements, and fee protection to ensure I can truthfully declare compliance under R15.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-sack-dollar" style="color: #1f2a52;"></i> 4. The Fee Protection Policy Writer</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Div 3 (R18) - Prepaid fee protection measures.</div>
+                            <div class="prompt-box">Act as a Financial Controller for a private RTO. We collect more than $1500 in prepaid fees from students. 
+
+Write a plain English Fee Protection Policy based on R18(4). Detail how we hold an unconditional financial guarantee from a bank equal to the excess prepaid fees, or outline our tuition assurance scheme. Make it clear to the student how their money is protected.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-bell" style="color: #1f2a52;"></i> 5. The 10-Day Material Change Trigger List</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Div 3 (R16) - Notification within 10 business days.</div>
+                            <div class="prompt-box">Act as a Compliance Trainer. Create a 1-page "Cheat Sheet" for our executive team listing 5 common operational events that trigger the mandatory 10-business-day notification to ASQA under R16. 
+
+Include changes in ownership, changes to governing persons, and events that significantly affect our ability to comply. Keep it punchy and clear.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-file-shield" style="color: #1f2a52;"></i> 6. The Public Liability Expiry Reminder</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Div 3 (R19) - Public liability insurance.</div>
+                            <div class="prompt-box">Act as an RTO Administration Manager. Our public liability insurance expires in 30 days. 
+
+Draft an internal memo to the CFO outlining the strict requirement under R19 that we must hold continuous cover for all our operations. Emphasise that a lapse in coverage is a direct breach of our registration conditions.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-user-secret" style="color: #1f2a52;"></i> 7. The Privacy Policy VET Review</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Div 3 (R20) - Compliance with laws (Privacy).</div>
+                            <div class="prompt-box">Act as a Legal Reviewer. Review our current student privacy statement: "[Insert Privacy Statement]". 
+
+Update it to ensure it strictly complies with R20. It must clearly state how personal information (including the USI) is collected, used, and disclosed to government agencies (like ASQA and NCVER) in accordance with applicable Commonwealth privacy laws.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-magnifying-glass" style="color: #1f2a52;"></i> 8. The Third-Party Quality Monitoring Plan</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Div 3 (R17) - Monitoring third parties.</div>
+                            <div class="prompt-box">Act as an RTO Quality Auditor. We have a third party delivering [Insert Course] on our behalf. 
+
+Create a quarterly monitoring plan as mandated by R17(1)(e). The plan must include a desk audit of their assessment practices, a review of student feedback, and a physical site visit checklist to ensure they are cooperating fully with our quality standards.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+                </div>
+
+                <div id="tab-sched" class="tab-pane fade-in hidden">
+                    <div class="mb-6">
+                        <h2 class="text-2xl font-bold text-[#1f2a52]">Schedules</h2>
+                        <p class="text-gray-600 mt-1">Fit and Proper Person Requirements and NRT Logo Conditions.</p>
+                    </div>
+
+                    <details>
+                        <summary><i class="fa-solid fa-user-shield" style="color: #1f2a52;"></i> 1. The Fit & Proper Interviewer</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Schedule 1 - Fit and Proper Person Requirements.</div>
+                            <div class="prompt-box">Act as an RTO Chief Executive. We are appointing a new board member. 
+
+Draft a plain English interview checklist covering the 2025 Fit and Proper Person Requirements (Schedule 1). Include direct questions about compliance with the law, management history (cancelled registrations), financial record (bankruptcy), and previous conduct.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-palette" style="color: #1f2a52;"></i> 2. The NRT Logo Colour Check</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Schedule 2 - Standards for use of the NRT Logo.</div>
+                            <div class="prompt-box">Act as a Graphic Designer. We are designing a new course prospectus. 
+
+Write a brief for the design team explaining the strict colour rules for the NRT Logo under Schedule 2(6). Specify the exact Pantone colours (GREEN PMS 343, RED PMS 192) and the rules around one-colour reproduction (black or reversed white). Emphasise that rotating or skewing the logo is banned.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-image" style="color: #1f2a52;"></i> 3. The NRT Logo Placement Audit</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Schedule 2 - Proper use in other circumstances.</div>
+                            <div class="prompt-box">Act as a Marketing Auditor. Review this list of promotional items: Business Cards, Student Handbook, Pens, Website Homepage, Pull-up Banner. 
+
+Using Schedule 2(5), tell me exactly which items are legally allowed to display the NRT Logo, and which items are strictly prohibited (e.g., corporate stationery, merchandise). Provide a plain English explanation for the marketing team.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-building" style="color: #1f2a52;"></i> 4. The Management History Reviewer</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Schedule 1 (S1.3) - Management history.</div>
+                            <div class="prompt-box">Act as an HR Manager. We are vetting a candidate for the RTO Manager position. 
+
+Write an email requesting they disclose their management history under Schedule 1.3. Specifically ask if they have ever been a manager of an RTO or CRICOS provider whose registration was cancelled, suspended, or subjected to regulatory sanctions. Make it formal but polite.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-coins" style="color: #1f2a52;"></i> 5. The Financial Record Interview</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Schedule 1 (S1.4) - Financial record.</div>
+                            <div class="prompt-box">Act as an RTO Board Chair. I need to ask a prospective Director about their financial history to satisfy Schedule 1.4. 
+
+Give me 3 respectful but direct questions to ask them regarding past bankruptcies, external administration of companies they've managed, and any outstanding debts to the Commonwealth. 
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-arrow-up-right-dots" style="color: #1f2a52;"></i> 6. The Fit & Proper Escalation Guide</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Schedule 1 (S1.5 & S1.6) - Previous conduct.</div>
+                            <div class="prompt-box">Act as an RTO Legal Counsel. A background check has revealed a potential issue with a new executive's previous conduct (a history of providing misleading information). 
+
+Write an escalation protocol. Outline what steps the CEO must take to assess if this constitutes a "deliberate pattern of unethical behaviour" under Schedule 1.6, and how to formally document the decision not to hire them.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-print" style="color: #1f2a52;"></i> 7. The NRT Logo Print Specification</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Schedule 2 (S2.6) - Format for reproduction.</div>
+                            <div class="prompt-box">Act as a Print Production Manager. We are sending our AQF Testamurs to a commercial printer. 
+
+Write the print specifications for the NRT Logo. Warn the printer that under Schedule 2, the typeface (Fritz Quadrata) and the proportions of the triangle to the descriptor cannot be altered. Instruct them to only use the electronic file provided by ASQA.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary><i class="fa-solid fa-hand-holding-hand" style="color: #1f2a52;"></i> 8. The Third-Party NRT Logo Prohibition Clause</summary>
+                        <div class="prompt-content">
+                            <div class="compliance-note"><strong>Target:</strong> Div 3 (R17) & Schedule 2 - Third-party prohibitions.</div>
+                            <div class="prompt-box">Act as a Contracts Lawyer. Draft a strict, plain English clause for our Third-Party Delivery Agreement. 
+
+The clause must explicitly prohibit the third party from using the NRT Logo on ANY of their own marketing, websites, or course materials, clearly explaining that this is a direct requirement of the RTO 2025 Compliance Requirements.
+                            <button class="copy-btn" onclick="copyText(this)"><i class="fa-solid fa-copy"></i> Copy</button></div>
+                        </div>
+                    </details>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Switch between Outcome Standards and Compliance Requirements pillars
+        function switchPillar(pillar) {
+            // Update Top Nav
+            document.querySelectorAll('#top-nav .nav-tab').forEach(el => {
+                el.classList.remove('active', 'text-[#1f2a52]');
+                el.classList.add('text-gray-500');
+            });
+            const activePillar = document.getElementById('pillar-' + pillar);
+            if (activePillar) {
+                activePillar.classList.add('active', 'text-[#1f2a52]');
+                activePillar.classList.remove('text-gray-500');
+            }
+
+            // Toggle Side Menus
+            document.getElementById('menu-outcome').classList.add('hidden');
+            document.getElementById('menu-compliance').classList.add('hidden');
+            
+            const activeMenu = document.getElementById('menu-' + pillar);
+            activeMenu.classList.remove('hidden');
+
+            // Click the first tab in the active menu automatically
+            const firstButton = activeMenu.querySelector('.side-tab');
+            if (firstButton) {
+                firstButton.click();
+            }
+        }
+
+        // Switch between individual content tabs
+        function switchTab(tabId, menuId) {
+            // Hide all tab panes
+            document.querySelectorAll('.tab-pane').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('block');
+            });
+            
+            // Reset all side tab buttons in the active menu
+            document.querySelectorAll(`#${menuId} .side-tab`).forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // Show selected pane
+            const selectedPane = document.getElementById(tabId);
+            if (selectedPane) {
+                selectedPane.classList.remove('hidden');
+                selectedPane.classList.add('block');
+            }
+            
+            // Highlight active button
+            const activeBtn = document.getElementById('btn-' + tabId);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+            }
+        }
+
+        // Copy to clipboard functionality
+        function copyText(button) {
+            const box = button.parentElement;
+            const clone = box.cloneNode(true);
+            const btn = clone.querySelector('.copy-btn');
+            if (btn) btn.remove();
+            
+            const complianceNote = clone.querySelector('.compliance-note');
+            if (complianceNote) complianceNote.remove();
+            
+            const textToCopy = clone.textContent.trim();
+            
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(textToCopy).then(() => {
+                    updateCopyButton(button);
+                }).catch(err => {
+                    fallbackCopyText(textToCopy, button);
+                });
+            } else {
+                fallbackCopyText(textToCopy, button);
+            }
+        }
+
+        function fallbackCopyText(text, button) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.position = "fixed"; 
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                updateCopyButton(button);
+            } catch (err) {
+                console.error('Fallback copy failed', err);
+            }
+            document.body.removeChild(textArea);
+        }
+
+        function updateCopyButton(button) {
+            const originalHTML = button.innerHTML;
+            button.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+            button.style.backgroundColor = '#00bec7';
+            button.style.color = '#ffffff';
+            
+            setTimeout(() => {
+                button.innerHTML = originalHTML;
+                button.style.backgroundColor = '#ffffff';
+                button.style.color = '#00bec7';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
